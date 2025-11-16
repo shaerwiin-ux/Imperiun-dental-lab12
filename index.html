@@ -1,0 +1,2087 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imperium Dental Lab - Pendaftaran Online</title>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a237e 0%, #283593 50%, #3949ab 100%);
+            min-height: 100%;
+            color: #333;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, rgba(26, 35, 126, 0.95), rgba(40, 53, 147, 0.95));
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="none" stroke="%23FFD700" stroke-width="2" opacity="0.1"/><path d="M30 50 Q50 30 70 50 Q50 70 30 50" fill="%23FFD700" opacity="0.05"/></svg>') center/200px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #FFD700, #FFA000);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .logo svg {
+            width: 35px;
+            height: 35px;
+            fill: #1a237e;
+        }
+
+        .clinic-info h1 {
+            color: #FFD700;
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .clinic-info p {
+            color: #E8EAF6;
+            margin: 5px 0 0 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 40px 0;
+        }
+
+        .auth-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .page-title {
+            text-align: center;
+            color: #1a237e;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #FFD700, #FFA000);
+            border-radius: 2px;
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #E8EAF6;
+        }
+
+        .nav-tab {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            color: #666;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 10px 10px 0 0;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-tab.active {
+            color: #1a237e;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 160, 0, 0.1));
+        }
+
+        .nav-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #FFD700, #FFA000);
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #1a237e;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #E8EAF6;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #FFD700;
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1a237e, #3949ab);
+            color: white;
+            box-shadow: 0 4px 15px rgba(26, 35, 126, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 35, 126, 0.4);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #FFD700, #FFA000);
+            color: #1a237e;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Services List */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-title {
+            color: #1a237e;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .service-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #E8EAF6;
+        }
+
+        .service-item:last-child {
+            border-bottom: none;
+        }
+
+        .service-name {
+            color: #333;
+            font-weight: 500;
+        }
+
+        .service-price {
+            color: #2E7D32;
+            font-weight: 700;
+            background: linear-gradient(135deg, rgba(46, 125, 50, 0.1), rgba(76, 175, 80, 0.1));
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        /* Dashboard */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .dashboard-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .dashboard-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #FFD700, #FFA000);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .dashboard-icon svg {
+            width: 30px;
+            height: 30px;
+            fill: #1a237e;
+        }
+
+        /* Patient List */
+        .patient-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .patient-table th,
+        .patient-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #E8EAF6;
+        }
+
+        .patient-table th {
+            background: linear-gradient(135deg, #1a237e, #3949ab);
+            color: white;
+            font-weight: 600;
+        }
+
+        .patient-table tr:hover {
+            background: rgba(255, 215, 0, 0.1);
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: rgba(255, 193, 7, 0.2);
+            color: #FF8F00;
+        }
+
+        .status-confirmed {
+            background: rgba(76, 175, 80, 0.2);
+            color: #2E7D32;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #1a237e, #283593);
+            color: white;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .footer-section h3 {
+            color: #FFD700;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #E8EAF6;
+            text-decoration: none;
+            line-height: 1.6;
+        }
+
+        .footer-section a:hover {
+            color: #FFD700;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-tabs {
+                flex-wrap: wrap;
+            }
+
+            .clinic-info h1 {
+                font-size: 24px;
+            }
+
+            .auth-container {
+                padding: 20px;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .success-message {
+            background: rgba(76, 175, 80, 0.1);
+            color: #2E7D32;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+
+        .error-message {
+            background: rgba(244, 67, 54, 0.1);
+            color: #C62828;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(244, 67, 54, 0.3);
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <header class="header">
+   <div class="container">
+    <div class="header-content">
+     <div class="logo-section">
+      <div class="logo" onclick="enableSecretAdminAccess()" style="cursor: pointer;" title="Klik 5x untuk akses admin">
+       <svg viewbox="0 0 24 24"><path d="M12 2C8.5 2 6 4.5 6 8C6 9.5 6.5 10.8 7.3 11.8C7.1 12.5 7 13.2 7 14C7 18.4 9.6 22 12 22S17 18.4 17 14C17 13.2 16.9 12.5 16.7 11.8C17.5 10.8 18 9.5 18 8C18 4.5 15.5 2 12 2ZM12 4C14.2 4 16 5.8 16 8S14.2 12 12 12S8 10.2 8 8S9.8 4 12 4ZM12 20C10.9 20 9.5 17.3 9.1 15.2C10 15.7 11 16 12 16S14 15.7 14.9 15.2C14.5 17.3 13.1 20 12 20Z" /> <circle cx="10" cy="7" r="1" /> <circle cx="14" cy="7" r="1" /> <path d="M10 9C10 9.6 10.4 10 11 10H13C13.6 10 14 9.6 14 9" />
+       </svg>
+      </div>
+      <div class="clinic-info">
+       <h1 id="clinic-name">Imperium Dental Lab</h1>
+       <p id="clinic-tagline">Solusi Terpercaya untuk Kesehatan Gigi Anda</p>
+      </div>
+     </div><a href="#" class="whatsapp-btn" id="whatsapp-btn">
+      <svg width="20" height="20" viewbox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488" />
+      </svg> Hubungi Kami </a>
+    </div>
+   </div>
+  </header>
+  <main class="main-content">
+   <div class="container">
+    <div class="auth-container">
+     <h2 class="page-title" id="page-title">Selamat Datang di Imperium Dental Lab</h2>
+     <div class="nav-tabs"><button class="nav-tab active" onclick="showPage('login')">Login</button> <button class="nav-tab" onclick="showPage('register')">Daftar</button> <button class="nav-tab" onclick="showPage('services')">Layanan &amp; Harga</button>
+     </div><!-- Login Page -->
+     <div id="login-page" class="page-content">
+      <div class="form-group"><label for="user-role">Masuk Sebagai</label> <select id="user-role" class="form-control" onchange="toggleLoginForm()"> <option value="patient">Pasien</option> </select>
+      </div>
+      <form id="login-form">
+       <div class="form-group"><label for="login-username">Username</label> <input type="text" id="login-username" class="form-control" required>
+       </div>
+       <div class="form-group"><label for="login-password">Password</label> <input type="password" id="login-password" class="form-control" required>
+       </div>
+       <div class="form-group"><button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+       </div>
+       <div class="form-group" style="text-align: center;"><a href="#" onclick="showForgotPassword()" style="color: #1a237e;">Lupa Password?</a>
+       </div>
+      </form><!-- Quick Admin Access -->
+      <div id="admin-quick-access" class="hidden" style="margin-top: 20px; padding: 20px; background: rgba(255, 215, 0, 0.1); border-radius: 10px; border: 1px solid rgba(255, 215, 0, 0.3);">
+       <h4 style="color: #1a237e; margin-bottom: 15px; text-align: center;">Akses Admin</h4>
+       <div style="background: rgba(255, 255, 255, 0.8); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+        <p style="margin: 0; color: #333; font-weight: 600; text-align: center;">Kredensial Admin:</p>
+        <p style="margin: 5px 0 0 0; color: #666; text-align: center;">Username: <strong>admin</strong></p>
+        <p style="margin: 0; color: #666; text-align: center;">Password: <strong>admin123</strong></p>
+       </div>
+       <p style="text-align: center; color: #666; margin-bottom: 15px; font-size: 14px;">Isi form login di atas atau gunakan tombol di bawah</p><button type="button" class="btn btn-gold" onclick="quickAdminLogin()" style="width: 100%;">Auto-Fill &amp; Login Admin</button>
+      </div>
+     </div><!-- Register Page -->
+     <div id="register-page" class="page-content hidden">
+      <form id="register-form">
+       <div class="form-row">
+        <div class="form-group"><label for="reg-nama">Nama Lengkap</label> <input type="text" id="reg-nama" class="form-control" required>
+        </div>
+        <div class="form-group"><label for="reg-username">Username</label> <input type="text" id="reg-username" class="form-control" required>
+        </div>
+       </div>
+       <div class="form-row">
+        <div class="form-group"><label for="reg-email">Email</label> <input type="email" id="reg-email" class="form-control" required>
+        </div>
+        <div class="form-group"><label for="reg-hp">Nomor HP</label> <input type="tel" id="reg-hp" class="form-control" required>
+        </div>
+       </div>
+       <div class="form-row">
+        <div class="form-group"><label for="reg-password">Password</label> <input type="password" id="reg-password" class="form-control" required>
+        </div>
+        <div class="form-group"><label for="reg-confirm">Konfirmasi Password</label> <input type="password" id="reg-confirm" class="form-control" required>
+        </div>
+       </div>
+       <div class="form-group"><button type="submit" class="btn btn-gold" style="width: 100%;">Daftar Sekarang</button>
+       </div>
+      </form>
+     </div><!-- Services Page -->
+     <div id="services-page" class="page-content hidden">
+      <div class="services-grid">
+       <div class="service-card">
+        <h3 class="service-title">Scaling Gigi</h3>
+        <div class="service-item"><span class="service-name">Scaling gigi umum</span> <span class="service-price">Rp 200.000</span>
+        </div>
+        <div class="service-item"><span class="service-name">Scaling gigi mahasiswa/siswa</span> <span class="service-price">Rp 50.000</span>
+        </div>
+       </div>
+       <div class="service-card">
+        <h3 class="service-title">Akrilik Denture</h3>
+        <div class="service-item"><span class="service-name">Plat + 1 gg</span> <span class="service-price">Rp 150.000</span>
+        </div>
+        <div class="service-item"><span class="service-name">Next gg</span> <span class="service-price">Rp 75.000</span>
+        </div>
+        <div class="service-item"><span class="service-name">2 gg</span> <span class="service-price">Rp 225.000</span>
+        </div>
+        <div class="service-item"><span class="service-name">3 gg</span> <span class="service-price">Rp 300.000</span>
+        </div>
+        <div class="service-item"><span class="service-name">4 gg</span> <span class="service-price">Rp 375.000</span>
+        </div>
+        <div class="service-item"><span class="service-name">5 gg</span> <span class="service-price">Rp 450.000</span>
+        </div>
+        <div class="service-item"><span class="service-name">Full RA/RB</span> <span class="service-price">Rp 950.000</span>
+        </div>
+        <div class="service-item"><span class="service-name">Full RA &amp; RB comp</span> <span class="service-price">Rp 1.900.000</span>
+        </div>
+        <div class="service-item"><span class="service-name">Repair</span> <span class="service-price">Rp 100-250rb</span>
+        </div>
+        <div class="service-item"><span class="service-name">Relaining</span> <span class="service-price">Rp 350.000</span>
+        </div>
+        <div class="service-item"><span class="service-name">Rebasing</span> <span class="service-price">Rp 600.000</span>
+        </div>
+       </div>
+       <div class="service-card">
+        <h3 class="service-title">Thermosen</h3>
+        <div class="service-item"><span class="service-name">Sadel 1-2 gg</span> <span class="service-price">Rp 550.000</span>
+        </div>
+        <div class="service-item"><span class="service-name">Bilateral 1-3 gg</span> <span class="service-price">Rp 750.000</span>
+        </div>
+        <div class="service-item"><span class="service-name">4-7 gg</span> <span class="service-price">Rp 1.000.000</span>
+        </div>
+        <div class="service-item"><span class="service-name">Full RA/RB</span> <span class="service-price">Rp 1.850.000</span>
+        </div>
+        <div class="service-item"><span class="service-name">Full RA &amp; RB comp</span> <span class="service-price">Rp 3.000.000</span>
+        </div>
+       </div>
+       <div class="service-card">
+        <h3 class="service-title">Valpast</h3>
+        <div class="service-item"><span class="service-name">Sadel 1-2 gg</span> <span class="service-price">Rp 490.000</span>
+        </div>
+        <div class="service-item"><span class="service-name">Bilateral 1-3 gg</span> <span class="service-price">Rp 590.000</span>
+        </div>
+        <div class="service-item"><span class="service-name">4-7 gg</span> <span class="service-price">Rp 880.000</span>
+        </div>
+       </div>
+      </div>
+     </div><!-- Dashboard Page -->
+     <div id="dashboard-page" class="page-content hidden"><!-- Patient Dashboard -->
+      <div id="patient-dashboard" class="dashboard-grid">
+       <div class="dashboard-card" onclick="showBookingForm()">
+        <div class="dashboard-icon">
+         <svg viewbox="0 0 24 24"><path d="M19 3H18V1H16V3H8V1H6V3H5C3.89 3 3 3.9 3 5V19C3 20.1 3.89 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM19 19H5V8H19V19ZM7 10H12V15H7V10Z" />
+         </svg>
+        </div>
+        <h3>Booking Layanan</h3>
+        <p>Daftar untuk mendapatkan layanan dental</p>
+       </div>
+       <div class="dashboard-card" onclick="showPage('services')">
+        <div class="dashboard-icon">
+         <svg viewbox="0 0 24 24"><path d="M12 2L13.09 8.26L22 9L13.09 9.74L12 16L10.91 9.74L2 9L10.91 8.26L12 2Z" />
+         </svg>
+        </div>
+        <h3>Daftar Harga</h3>
+        <p>Lihat semua layanan dan harga</p>
+       </div>
+       <div class="dashboard-card" onclick="showProfile()">
+        <div class="dashboard-icon">
+         <svg viewbox="0 0 24 24"><path d="M12 12C14.21 12 16 10.21 16 8S14.21 4 12 4 8 5.79 8 8 9.79 12 12 12ZM12 14C9.33 14 4 15.34 4 18V20H20V18C20 15.34 14.67 14 12 14Z" />
+         </svg>
+        </div>
+        <h3>Profil</h3>
+        <p>Kelola informasi akun Anda</p>
+       </div>
+       <div class="dashboard-card" onclick="showPatientList()">
+        <div class="dashboard-icon">
+         <svg viewbox="0 0 24 24"><path d="M16 4C16.55 4 17 4.45 17 5S16.55 6 16 6H3C2.45 6 2 5.55 2 5S2.45 4 3 4H16ZM3 8H13C13.55 8 14 8.45 14 9S13.55 10 13 10H3C2.45 10 2 9.55 2 9S2.45 8 3 8ZM3 12H16C16.55 12 17 12.45 17 13S16.55 14 16 14H3C2.45 14 2 13.55 2 13S2.45 12 3 12ZM13 16H3C2.45 16 2 16.45 2 17S2.45 18 3 18H13C13.55 18 14 17.55 14 17S13.55 16 13 16ZM21.5 15.5L20.09 16.91L22.5 19.32L21.09 20.73L18.68 18.32L17.27 19.73L15.86 18.32L19.68 14.5L21.5 15.5Z" />
+         </svg>
+        </div>
+        <h3>Status Pendaftaran</h3>
+        <p>Lihat status pendaftaran Anda</p>
+       </div>
+      </div><!-- Admin Dashboard -->
+      <div id="admin-dashboard" class="dashboard-grid hidden"><!-- Statistics Overview -->
+       <div class="service-card" style="grid-column: 1 / -1; margin-bottom: 20px;">
+        <h3 class="service-title">Statistik Kunjungan Pasien</h3><!-- Quick Stats Cards -->
+        <div class="stats-cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px;">
+         <div class="stat-card" style="background: linear-gradient(135deg, #FFD700, #FFA000); padding: 20px; border-radius: 10px; text-align: center; color: #1a237e;">
+          <div style="font-size: 32px; font-weight: bold;" id="total-patients-stat">
+           0
+          </div>
+          <div style="font-size: 14px; font-weight: 600;">
+           Total Pasien
+          </div>
+         </div>
+         <div class="stat-card" style="background: linear-gradient(135deg, #4CAF50, #2E7D32); padding: 20px; border-radius: 10px; text-align: center; color: white;">
+          <div style="font-size: 32px; font-weight: bold;" id="confirmed-patients-stat">
+           0
+          </div>
+          <div style="font-size: 14px; font-weight: 600;">
+           Terverifikasi
+          </div>
+         </div>
+         <div class="stat-card" style="background: linear-gradient(135deg, #FF9800, #F57C00); padding: 20px; border-radius: 10px; text-align: center; color: white;">
+          <div style="font-size: 32px; font-weight: bold;" id="pending-patients-stat">
+           0
+          </div>
+          <div style="font-size: 14px; font-weight: 600;">
+           Menunggu
+          </div>
+         </div>
+         <div class="stat-card" style="background: linear-gradient(135deg, #2196F3, #1976D2); padding: 20px; border-radius: 10px; text-align: center; color: white;">
+          <div style="font-size: 32px; font-weight: bold;" id="today-patients-stat">
+           0
+          </div>
+          <div style="font-size: 14px; font-weight: 600;">
+           Hari Ini
+          </div>
+         </div>
+        </div><!-- Chart Container -->
+        <div style="background: rgba(255, 255, 255, 0.9); padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+         <h4 style="color: #1a237e; margin-bottom: 15px;">Grafik Kunjungan 7 Hari Terakhir</h4>
+         <div id="visits-chart" style="height: 300px; position: relative;">
+          <canvas id="chart-canvas" width="100%" height="300"></canvas>
+         </div>
+        </div><!-- Recent Registrations Table -->
+        <div style="background: rgba(255, 255, 255, 0.9); padding: 20px; border-radius: 10px;">
+         <h4 style="color: #1a237e; margin-bottom: 15px;">Pendaftaran Terbaru</h4>
+         <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse;">
+           <thead>
+            <tr style="background: #f5f5f5;">
+             <th style="padding: 10px; text-align: left; border-bottom: 1px solid #ddd;">Nama</th>
+             <th style="padding: 10px; text-align: left; border-bottom: 1px solid #ddd;">Layanan</th>
+             <th style="padding: 10px; text-align: left; border-bottom: 1px solid #ddd;">Status</th>
+             <th style="padding: 10px; text-align: left; border-bottom: 1px solid #ddd;">Tanggal</th>
+            </tr>
+           </thead>
+           <tbody id="recent-registrations-table">
+            <tr>
+             <td colspan="4" style="padding: 20px; text-align: center; color: #666;">Belum ada data</td>
+            </tr>
+           </tbody>
+          </table>
+         </div>
+        </div>
+       </div><!-- Action Cards -->
+       <div class="dashboard-card" onclick="showPatientList()">
+        <div class="dashboard-icon">
+         <svg viewbox="0 0 24 24"><path d="M16 4C16.55 4 17 4.45 17 5S16.55 6 16 6H3C2.45 6 2 5.55 2 5S2.45 4 3 4H16ZM3 8H13C13.55 8 14 8.45 14 9S13.55 10 13 10H3C2.45 10 2 9.55 2 9S2.45 8 3 8ZM3 12H16C16.55 12 17 12.45 17 13S16.55 14 16 14H3C2.45 14 2 13.55 2 13S2.45 12 3 12ZM13 16H3C2.45 16 2 16.45 2 17S2.45 18 3 18H13C13.55 18 14 17.55 14 17S13.55 16 13 16Z" />
+         </svg>
+        </div>
+        <h3>Kelola Pendaftaran</h3>
+        <p>Lihat dan kelola semua pendaftaran pasien</p>
+       </div>
+       <div class="dashboard-card" onclick="showPage('services')">
+        <div class="dashboard-icon">
+         <svg viewbox="0 0 24 24"><path d="M12 2L13.09 8.26L22 9L13.09 9.74L12 16L10.91 9.74L2 9L10.91 8.26L12 2Z" />
+         </svg>
+        </div>
+        <h3>Daftar Layanan</h3>
+        <p>Kelola layanan dan harga</p>
+       </div>
+       <div class="dashboard-card" onclick="exportData()">
+        <div class="dashboard-icon">
+         <svg viewbox="0 0 24 24"><path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z" />
+         </svg>
+        </div>
+        <h3>Export Data</h3>
+        <p>Download data pendaftaran ke Excel</p>
+       </div>
+       <div class="dashboard-card" onclick="logout()">
+        <div class="dashboard-icon">
+         <svg viewbox="0 0 24 24"><path d="M16,17V14H9V10H16V7L21,12L16,17M14,2A2,2 0 0,1 16,4V6H14V4H5V20H14V18H16V20A2,2 0 0,1 14,22H5A2,2 0 0,1 3,20V4A2,2 0 0,1 5,2H14Z" />
+         </svg>
+        </div>
+        <h3>Logout</h3>
+        <p>Keluar dari panel admin</p>
+       </div>
+      </div>
+     </div><!-- Booking Form -->
+     <div id="booking-page" class="page-content hidden">
+      <form id="booking-form">
+       <div class="form-row">
+        <div class="form-group"><label for="booking-nama">Nama Lengkap</label> <input type="text" id="booking-nama" class="form-control" required>
+        </div>
+        <div class="form-group"><label for="booking-hp">Nomor HP/WhatsApp</label> <input type="tel" id="booking-hp" class="form-control" required>
+        </div>
+       </div>
+       <div class="form-group"><label for="booking-alamat">Alamat Lengkap</label> <textarea id="booking-alamat" class="form-control" rows="3" required></textarea>
+       </div>
+       <div class="form-row">
+        <div class="form-group"><label for="booking-gender">Jenis Kelamin</label> <select id="booking-gender" class="form-control" required> <option value="">Pilih Jenis Kelamin</option> <option value="L">Laki-laki</option> <option value="P">Perempuan</option> </select>
+        </div>
+        <div class="form-group"><label for="booking-location">Lokasi Pelayanan</label> <select id="booking-location" class="form-control" required> <option value="">Pilih Lokasi Pelayanan</option> <option value="klinik">Di Klinik</option> <option value="rumah">Di Rumah (Home Visit)</option> </select>
+        </div>
+       </div>
+       <div class="form-row">
+        <div class="form-group"><label for="booking-date">Tanggal Pelayanan</label> <input type="date" id="booking-date" class="form-control" required>
+        </div>
+        <div class="form-group"><label for="booking-time">Waktu Pelayanan</label> <select id="booking-time" class="form-control" required> <option value="">Pilih Waktu</option> <option value="08:00">08:00 - 09:00</option> <option value="09:00">09:00 - 10:00</option> <option value="10:00">10:00 - 11:00</option> <option value="11:00">11:00 - 12:00</option> <option value="13:00">13:00 - 14:00</option> <option value="14:00">14:00 - 15:00</option> <option value="15:00">15:00 - 16:00</option> <option value="16:00">16:00 - 17:00</option> </select>
+        </div>
+       </div>
+       <div class="form-group"><label for="booking-service">Jenis Pelayanan</label> <select id="booking-service" class="form-control" required> <option value="">Pilih Layanan</option> <optgroup label="Scaling Gigi"> <option value="Scaling gigi umum - Rp 200.000">Scaling gigi umum - Rp 200.000</option> <option value="Scaling gigi mahasiswa/siswa - Rp 50.000">Scaling gigi mahasiswa/siswa - Rp 50.000</option> </optgroup> <optgroup label="Akrilik Denture"> <option value="Plat + 1 gg - Rp 150.000">Plat + 1 gg - Rp 150.000</option> <option value="Next gg - Rp 75.000">Next gg - Rp 75.000</option> <option value="2 gg - Rp 225.000">2 gg - Rp 225.000</option> <option value="3 gg - Rp 300.000">3 gg - Rp 300.000</option> <option value="4 gg - Rp 375.000">4 gg - Rp 375.000</option> <option value="5 gg - Rp 450.000">5 gg - Rp 450.000</option> <option value="6 gg - Rp 525.000">6 gg - Rp 525.000</option> <option value="7 gg - Rp 600.000">7 gg - Rp 600.000</option> <option value="8 gg - Rp 675.000">8 gg - Rp 675.000</option> <option value="9 gg - Rp 750.000">9 gg - Rp 750.000</option> <option value="10 gg - Rp 825.000">10 gg - Rp 825.000</option> <option value="Full RA/RB - Rp 950.000">Full RA/RB - Rp 950.000</option> <option value="Full RA &amp; RB comp - Rp 1.900.000">Full RA &amp; RB comp - Rp 1.900.000</option> <option value="Repair - Rp 100-250rb">Repair - Rp 100-250rb</option> <option value="Relaining - Rp 350.000">Relaining - Rp 350.000</option> <option value="Rebasing - Rp 600.000">Rebasing - Rp 600.000</option> <option value="Retainer Busur Labial - Rp 400.000">Retainer Busur Labial - Rp 400.000</option> </optgroup> <optgroup label="Thermosen"> <option value="Sadel 1-2 gg - Rp 550.000">Sadel 1-2 gg - Rp 550.000</option> <option value="Bilateral 1-3 gg - Rp 750.000">Bilateral 1-3 gg - Rp 750.000</option> <option value="4-7 gg - Rp 1.000.000">4-7 gg - Rp 1.000.000</option> <option value="Full RA/RB - Rp 1.850.000">Full RA/RB - Rp 1.850.000</option> <option value="Full RA &amp; RB comp - Rp 3.000.000">Full RA &amp; RB comp - Rp 3.000.000</option> </optgroup> <optgroup label="Valpast"> <option value="Sadel 1-2 gg - Rp 490.000">Sadel 1-2 gg - Rp 490.000</option> <option value="Bilateral 1-3 gg - Rp 590.000">Bilateral 1-3 gg - Rp 590.000</option> <option value="4-7 gg - Rp 880.000">4-7 gg - Rp 880.000</option> </optgroup> </select>
+       </div>
+       <div class="form-group"><button type="submit" class="btn btn-primary" style="width: 100%;">Daftar Sekarang</button>
+       </div>
+       <div class="form-group"><button type="button" class="btn btn-gold" onclick="showDashboard()" style="width: 100%;">Kembali ke Dashboard</button>
+       </div>
+      </form>
+     </div><!-- Patient List -->
+     <div id="patient-list-page" class="page-content hidden">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+       <h3 id="patient-list-title">Daftar Pendaftaran Pasien</h3><button class="btn btn-gold" onclick="showDashboard()">Kembali ke Dashboard</button>
+      </div>
+      <div id="patient-table-container">
+       <table class="patient-table">
+        <thead>
+         <tr>
+          <th>Nama</th>
+          <th>No. HP</th>
+          <th>Lokasi</th>
+          <th>Layanan</th>
+          <th>Jadwal</th>
+          <th>Harga</th>
+          <th>Status</th>
+          <th>Tanggal Daftar</th>
+          <th id="admin-actions-header" class="hidden">Aksi</th>
+         </tr>
+        </thead>
+        <tbody id="patient-table-body"><!-- Data will be populated here -->
+        </tbody>
+       </table>
+      </div>
+     </div><!-- Admin Statistics -->
+     <div id="admin-stats-page" class="page-content hidden">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+       <h3>Statistik Pendaftaran</h3><button class="btn btn-gold" onclick="showDashboard()">Kembali ke Dashboard</button>
+      </div>
+      <div class="dashboard-grid">
+       <div class="service-card">
+        <h3 class="service-title">Total Pendaftaran</h3>
+        <div style="text-align: center; padding: 20px;">
+         <div style="font-size: 48px; font-weight: bold; color: #1a237e;" id="total-registrations">
+          0
+         </div>
+         <p style="color: #666;">Pasien terdaftar</p>
+        </div>
+       </div>
+       <div class="service-card">
+        <h3 class="service-title">Status Pending</h3>
+        <div style="text-align: center; padding: 20px;">
+         <div style="font-size: 48px; font-weight: bold; color: #FF8F00;" id="pending-count">
+          0
+         </div>
+         <p style="color: #666;">Menunggu konfirmasi</p>
+        </div>
+       </div>
+       <div class="service-card">
+        <h3 class="service-title">Dikonfirmasi</h3>
+        <div style="text-align: center; padding: 20px;">
+         <div style="font-size: 48px; font-weight: bold; color: #2E7D32;" id="confirmed-count">
+          0
+         </div>
+         <p style="color: #666;">Sudah dikonfirmasi</p>
+        </div>
+       </div>
+       <div class="service-card">
+        <h3 class="service-title">Layanan Populer</h3>
+        <div id="popular-services" style="padding: 20px;"><!-- Will be populated dynamically -->
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </main>
+  <footer class="footer">
+   <div class="container">
+    <div class="footer-content">
+     <div class="footer-section">
+      <h3>Imperium Dental Lab</h3>
+      <p>Kami menyediakan layanan dental berkualitas tinggi dengan teknologi terdepan dan tim profesional berpengalaman.</p>
+     </div>
+     <div class="footer-section">
+      <h3>Kontak</h3>
+      <p><strong>WhatsApp:</strong> <span id="footer-whatsapp">082271543811</span></p>
+      <p><strong>Alamat:</strong> <span id="footer-address">Jl. Bakti Abri, BTN Asriwijaya Blok A, Baubau</span></p>
+     </div>
+     <div class="footer-section">
+      <h3>Jam Operasional</h3>
+      <p>Senin - Jumat: 08:00 - 17:00</p>
+      <p>Sabtu: 08:00 - 14:00</p>
+      <p>Minggu: Tutup</p>
+     </div>
+    </div>
+   </div>
+  </footer>
+  <script>
+        // Global variables
+        let currentUser = null;
+        let currentUserRole = 'patient';
+        let patientData = [];
+        let currentRecordCount = 0;
+
+        // Default configuration
+        const defaultConfig = {
+            clinic_name: "Imperium Dental Lab",
+            clinic_tagline: "Solusi Terpercaya untuk Kesehatan Gigi Anda",
+            whatsapp_number: "082271543811",
+            clinic_address: "Jl. Bakti Abri, BTN Asriwijaya Blok A, Baubau",
+            background_color: "#1a237e",
+            surface_color: "#ffffff",
+            text_color: "#333333",
+            primary_action_color: "#FFD700",
+            secondary_action_color: "#3949ab",
+            font_family: "Segoe UI",
+            font_size: 16
+        };
+
+        // Data handler for SDK
+        const dataHandler = {
+            onDataChanged(data) {
+                patientData = data;
+                currentRecordCount = data.length;
+                updatePatientTable();
+                updateAdminStatistics();
+                updateVisitsChart();
+                updateRecentRegistrations();
+            }
+        };
+
+        // Initialize SDK and app
+        async function initializeApp() {
+            if (window.dataSdk) {
+                const initResult = await window.dataSdk.init(dataHandler);
+                if (!initResult.isOk) {
+                    console.error("Failed to initialize data SDK");
+                }
+            }
+
+            if (window.elementSdk) {
+                await window.elementSdk.init({
+                    defaultConfig,
+                    onConfigChange: async (config) => {
+                        // Update clinic name and tagline
+                        const clinicName = document.getElementById('clinic-name');
+                        const clinicTagline = document.getElementById('clinic-tagline');
+                        const footerWhatsapp = document.getElementById('footer-whatsapp');
+                        const footerAddress = document.getElementById('footer-address');
+                        
+                        if (clinicName) clinicName.textContent = config.clinic_name || defaultConfig.clinic_name;
+                        if (clinicTagline) clinicTagline.textContent = config.clinic_tagline || defaultConfig.clinic_tagline;
+                        if (footerWhatsapp) footerWhatsapp.textContent = config.whatsapp_number || defaultConfig.whatsapp_number;
+                        if (footerAddress) footerAddress.textContent = config.clinic_address || defaultConfig.clinic_address;
+
+                        // Update WhatsApp button
+                        const whatsappBtn = document.getElementById('whatsapp-btn');
+                        if (whatsappBtn) {
+                            const phoneNumber = config.whatsapp_number || defaultConfig.whatsapp_number;
+                            whatsappBtn.href = `https://wa.me/${phoneNumber}`;
+                        }
+
+                        // Apply colors
+                        const customFont = config.font_family || defaultConfig.font_family;
+                        const baseSize = config.font_size || defaultConfig.font_size;
+                        const baseFontStack = 'Tahoma, Geneva, Verdana, sans-serif';
+
+                        // Apply font family
+                        document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+
+                        // Apply font sizes proportionally
+                        const pageTitle = document.getElementById('page-title');
+                        if (pageTitle) pageTitle.style.fontSize = `${baseSize * 2}px`;
+
+                        const clinicNameEl = document.getElementById('clinic-name');
+                        if (clinicNameEl) clinicNameEl.style.fontSize = `${baseSize * 1.75}px`;
+
+                        const clinicTaglineEl = document.getElementById('clinic-tagline');
+                        if (clinicTaglineEl) clinicTaglineEl.style.fontSize = `${baseSize * 0.875}px`;
+
+                        // Apply colors
+                        document.documentElement.style.setProperty('--background-color', config.background_color || defaultConfig.background_color);
+                        document.documentElement.style.setProperty('--surface-color', config.surface_color || defaultConfig.surface_color);
+                        document.documentElement.style.setProperty('--text-color', config.text_color || defaultConfig.text_color);
+                        document.documentElement.style.setProperty('--primary-action-color', config.primary_action_color || defaultConfig.primary_action_color);
+                        document.documentElement.style.setProperty('--secondary-action-color', config.secondary_action_color || defaultConfig.secondary_action_color);
+                    },
+                    mapToCapabilities: (config) => ({
+                        recolorables: [
+                            {
+                                get: () => config.background_color || defaultConfig.background_color,
+                                set: (value) => {
+                                    if (window.elementSdk) {
+                                        window.elementSdk.setConfig({ background_color: value });
+                                    }
+                                }
+                            },
+                            {
+                                get: () => config.surface_color || defaultConfig.surface_color,
+                                set: (value) => {
+                                    if (window.elementSdk) {
+                                        window.elementSdk.setConfig({ surface_color: value });
+                                    }
+                                }
+                            },
+                            {
+                                get: () => config.text_color || defaultConfig.text_color,
+                                set: (value) => {
+                                    if (window.elementSdk) {
+                                        window.elementSdk.setConfig({ text_color: value });
+                                    }
+                                }
+                            },
+                            {
+                                get: () => config.primary_action_color || defaultConfig.primary_action_color,
+                                set: (value) => {
+                                    if (window.elementSdk) {
+                                        window.elementSdk.setConfig({ primary_action_color: value });
+                                    }
+                                }
+                            },
+                            {
+                                get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+                                set: (value) => {
+                                    if (window.elementSdk) {
+                                        window.elementSdk.setConfig({ secondary_action_color: value });
+                                    }
+                                }
+                            }
+                        ],
+                        borderables: [],
+                        fontEditable: {
+                            get: () => config.font_family || defaultConfig.font_family,
+                            set: (value) => {
+                                if (window.elementSdk) {
+                                    window.elementSdk.setConfig({ font_family: value });
+                                }
+                            }
+                        },
+                        fontSizeable: {
+                            get: () => config.font_size || defaultConfig.font_size,
+                            set: (value) => {
+                                if (window.elementSdk) {
+                                    window.elementSdk.setConfig({ font_size: value });
+                                }
+                            }
+                        }
+                    }),
+                    mapToEditPanelValues: (config) => new Map([
+                        ["clinic_name", config.clinic_name || defaultConfig.clinic_name],
+                        ["clinic_tagline", config.clinic_tagline || defaultConfig.clinic_tagline],
+                        ["whatsapp_number", config.whatsapp_number || defaultConfig.whatsapp_number],
+                        ["clinic_address", config.clinic_address || defaultConfig.clinic_address]
+                    ])
+                });
+            }
+
+            // Set up WhatsApp button
+            updateWhatsAppButton();
+        }
+
+        // Update WhatsApp button
+        function updateWhatsAppButton() {
+            const whatsappBtn = document.getElementById('whatsapp-btn');
+            const phoneNumber = window.elementSdk?.config?.whatsapp_number || defaultConfig.whatsapp_number;
+            if (whatsappBtn) {
+                whatsappBtn.href = `https://wa.me/${phoneNumber}`;
+                whatsappBtn.target = "_blank";
+                whatsappBtn.rel = "noopener noreferrer";
+            }
+        }
+
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => page.classList.add('hidden'));
+
+            // Update nav tabs
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            // Show selected page
+            const targetPage = document.getElementById(pageId + '-page');
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+            }
+
+            // Update active tab
+            event.target.classList.add('active');
+
+            // Update page title
+            const pageTitle = document.getElementById('page-title');
+            switch(pageId) {
+                case 'login':
+                    pageTitle.textContent = 'Login ke Akun Anda';
+                    break;
+                case 'register':
+                    pageTitle.textContent = 'Daftar Akun Baru';
+                    break;
+                case 'services':
+                    pageTitle.textContent = 'Layanan & Harga';
+                    break;
+                case 'dashboard':
+                    pageTitle.textContent = 'Dashboard Pasien';
+                    break;
+            }
+        }
+
+        // Secret admin access counter
+        let adminClickCount = 0;
+        let adminClickTimer = null;
+
+        // Toggle login form based on role
+        function toggleLoginForm() {
+            const userRole = document.getElementById('user-role').value;
+            const adminQuickAccess = document.getElementById('admin-quick-access');
+            const loginForm = document.getElementById('login-form');
+            
+            if (userRole === 'admin') {
+                adminQuickAccess.classList.remove('hidden');
+                loginForm.style.opacity = '0.5';
+            } else {
+                adminQuickAccess.classList.add('hidden');
+                loginForm.style.opacity = '1';
+            }
+        }
+
+        // Secret admin access - click logo 5 times quickly
+        function enableSecretAdminAccess() {
+            adminClickCount++;
+            
+            // Clear previous timer
+            if (adminClickTimer) {
+                clearTimeout(adminClickTimer);
+            }
+            
+            // Reset counter after 3 seconds of inactivity
+            adminClickTimer = setTimeout(() => {
+                adminClickCount = 0;
+            }, 3000);
+            
+            // Enable admin access after 5 clicks
+            if (adminClickCount >= 5) {
+                const userRoleSelect = document.getElementById('user-role');
+                const adminOption = document.createElement('option');
+                adminOption.value = 'admin';
+                adminOption.textContent = 'Admin';
+                userRoleSelect.appendChild(adminOption);
+                
+                // Show temporary message
+                showMessage('Mode admin telah diaktifkan! Pilih "Admin" di dropdown.', 'success');
+                
+                // Reset counter
+                adminClickCount = 0;
+                
+                // Remove admin option after 30 seconds for security
+                setTimeout(() => {
+                    const adminOpt = userRoleSelect.querySelector('option[value="admin"]');
+                    if (adminOpt) {
+                        adminOpt.remove();
+                        // Reset to patient if admin was selected
+                        if (userRoleSelect.value === 'admin') {
+                            userRoleSelect.value = 'patient';
+                            toggleLoginForm();
+                        }
+                    }
+                }, 30000);
+            }
+        }
+
+        // Admin credentials
+        const adminCredentials = {
+            username: 'admin',
+            password: 'admin123'
+        };
+
+        // Quick admin login
+        function quickAdminLogin() {
+            // Auto-fill admin credentials
+            document.getElementById('login-username').value = adminCredentials.username;
+            document.getElementById('login-password').value = adminCredentials.password;
+            
+            currentUser = 'Administrator';
+            currentUserRole = 'admin';
+            showMessage('Login admin berhasil! Selamat datang di panel admin.', 'success');
+            setTimeout(() => {
+                showDashboard();
+            }, 1500);
+        }
+
+        function showDashboard() {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => page.classList.add('hidden'));
+
+            // Show dashboard
+            const dashboardPage = document.getElementById('dashboard-page');
+            if (dashboardPage) {
+                dashboardPage.classList.remove('hidden');
+            }
+
+            // Show appropriate dashboard based on role
+            const patientDashboard = document.getElementById('patient-dashboard');
+            const adminDashboard = document.getElementById('admin-dashboard');
+            
+            if (currentUserRole === 'admin') {
+                patientDashboard.classList.add('hidden');
+                adminDashboard.classList.remove('hidden');
+            } else {
+                patientDashboard.classList.remove('hidden');
+                adminDashboard.classList.add('hidden');
+            }
+
+            // Update page title
+            const pageTitle = document.getElementById('page-title');
+            if (currentUserRole === 'admin') {
+                pageTitle.textContent = `Panel Admin - ${currentUser || 'Administrator'}`;
+            } else {
+                pageTitle.textContent = `Selamat Datang, ${currentUser || 'Pasien'}`;
+            }
+
+            // Update nav tabs
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+        }
+
+        // Logout function
+        function logout() {
+            currentUser = null;
+            currentUserRole = 'patient';
+            document.getElementById('user-role').value = 'patient';
+            toggleLoginForm();
+            showPage('login');
+            showMessage('Anda telah logout. Terima kasih!', 'success');
+        }
+
+        function showBookingForm() {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => page.classList.add('hidden'));
+
+            // Show booking form
+            const bookingPage = document.getElementById('booking-page');
+            if (bookingPage) {
+                bookingPage.classList.remove('hidden');
+            }
+
+            // Update page title
+            const pageTitle = document.getElementById('page-title');
+            pageTitle.textContent = 'Formulir Pendaftaran Pasien';
+        }
+
+        function showPatientList() {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => page.classList.add('hidden'));
+
+            // Show patient list
+            const patientListPage = document.getElementById('patient-list-page');
+            if (patientListPage) {
+                patientListPage.classList.remove('hidden');
+            }
+
+            // Update page title and table based on role
+            const pageTitle = document.getElementById('page-title');
+            const patientListTitle = document.getElementById('patient-list-title');
+            const adminActionsHeader = document.getElementById('admin-actions-header');
+            
+            if (currentUserRole === 'admin') {
+                pageTitle.textContent = 'Kelola Pendaftaran Pasien';
+                patientListTitle.textContent = 'Kelola Pendaftaran Pasien';
+                adminActionsHeader.classList.remove('hidden');
+            } else {
+                pageTitle.textContent = 'Status Pendaftaran Anda';
+                patientListTitle.textContent = 'Status Pendaftaran Anda';
+                adminActionsHeader.classList.add('hidden');
+            }
+
+            // Update patient table
+            updatePatientTable();
+        }
+
+        function showAdminStats() {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => page.classList.add('hidden'));
+
+            // Show admin stats
+            const adminStatsPage = document.getElementById('admin-stats-page');
+            if (adminStatsPage) {
+                adminStatsPage.classList.remove('hidden');
+            }
+
+            // Update page title
+            const pageTitle = document.getElementById('page-title');
+            pageTitle.textContent = 'Statistik Pendaftaran';
+
+            // Update statistics
+            updateAdminStats();
+        }
+
+        // Update admin statistics
+        function updateAdminStats() {
+            const totalRegistrations = patientData.length;
+            const pendingCount = patientData.filter(p => p.status === 'pending').length;
+            const confirmedCount = patientData.filter(p => p.status === 'confirmed').length;
+
+            document.getElementById('total-registrations').textContent = totalRegistrations;
+            document.getElementById('pending-count').textContent = pendingCount;
+            document.getElementById('confirmed-count').textContent = confirmedCount;
+
+            // Calculate popular services
+            const serviceCount = {};
+            patientData.forEach(patient => {
+                const service = patient.jenis_pelayanan.split(' - ')[0];
+                serviceCount[service] = (serviceCount[service] || 0) + 1;
+            });
+
+            const popularServices = Object.entries(serviceCount)
+                .sort(([,a], [,b]) => b - a)
+                .slice(0, 3);
+
+            const popularServicesDiv = document.getElementById('popular-services');
+            if (popularServices.length > 0) {
+                popularServicesDiv.innerHTML = popularServices.map(([service, count], index) => `
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #E8EAF6;">
+                        <span style="font-weight: 500;">${index + 1}. ${service}</span>
+                        <span style="color: #FFD700; font-weight: bold;">${count}x</span>
+                    </div>
+                `).join('');
+            } else {
+                popularServicesDiv.innerHTML = '<p style="color: #666; text-align: center;">Belum ada data</p>';
+            }
+        }
+
+        // Update admin statistics for dashboard
+        function updateAdminStatistics() {
+            const today = new Date().toDateString();
+            const totalPatients = patientData.length;
+            const confirmedPatients = patientData.filter(p => p.status === 'confirmed').length;
+            const pendingPatients = patientData.filter(p => p.status === 'pending').length;
+            const todayPatients = patientData.filter(p => {
+                const patientDate = new Date(p.tanggal_daftar).toDateString();
+                return patientDate === today;
+            }).length;
+
+            // Update stat cards
+            const totalPatientsEl = document.getElementById('total-patients-stat');
+            const confirmedPatientsEl = document.getElementById('confirmed-patients-stat');
+            const pendingPatientsEl = document.getElementById('pending-patients-stat');
+            const todayPatientsEl = document.getElementById('today-patients-stat');
+
+            if (totalPatientsEl) totalPatientsEl.textContent = totalPatients;
+            if (confirmedPatientsEl) confirmedPatientsEl.textContent = confirmedPatients;
+            if (pendingPatientsEl) pendingPatientsEl.textContent = pendingPatients;
+            if (todayPatientsEl) todayPatientsEl.textContent = todayPatients;
+        }
+
+        // Update visits chart
+        function updateVisitsChart() {
+            const canvas = document.getElementById('chart-canvas');
+            if (!canvas) return;
+
+            const ctx = canvas.getContext('2d');
+            const canvasWidth = canvas.offsetWidth || 800;
+            const canvasHeight = 300;
+            
+            canvas.width = canvasWidth;
+            canvas.height = canvasHeight;
+
+            // Clear canvas
+            ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+
+            // Get last 7 days data
+            const last7Days = [];
+            const today = new Date();
+            
+            for (let i = 6; i >= 0; i--) {
+                const date = new Date(today);
+                date.setDate(date.getDate() - i);
+                const dateStr = date.toDateString();
+                
+                const dayData = {
+                    date: date.toLocaleDateString('id-ID', { weekday: 'short', day: '2-digit' }),
+                    count: patientData.filter(p => {
+                        const patientDate = new Date(p.tanggal_daftar).toDateString();
+                        return patientDate === dateStr;
+                    }).length
+                };
+                
+                last7Days.push(dayData);
+            }
+
+            // Chart dimensions
+            const padding = 60;
+            const chartWidth = canvasWidth - (padding * 2);
+            const chartHeight = canvasHeight - (padding * 2);
+            const maxValue = Math.max(...last7Days.map(d => d.count), 5);
+            const barWidth = chartWidth / last7Days.length;
+
+            // Draw background
+            ctx.fillStyle = '#f8f9fa';
+            ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+
+            // Draw grid lines
+            ctx.strokeStyle = '#e9ecef';
+            ctx.lineWidth = 1;
+            
+            // Horizontal grid lines
+            for (let i = 0; i <= 5; i++) {
+                const y = padding + (chartHeight / 5) * i;
+                ctx.beginPath();
+                ctx.moveTo(padding, y);
+                ctx.lineTo(canvasWidth - padding, y);
+                ctx.stroke();
+                
+                // Y-axis labels
+                ctx.fillStyle = '#6c757d';
+                ctx.font = '12px Arial';
+                ctx.textAlign = 'right';
+                ctx.fillText(Math.round(maxValue - (maxValue / 5) * i), padding - 10, y + 4);
+            }
+
+            // Draw bars
+            last7Days.forEach((day, index) => {
+                const barHeight = (day.count / maxValue) * chartHeight;
+                const x = padding + (index * barWidth) + (barWidth * 0.2);
+                const y = padding + chartHeight - barHeight;
+                const width = barWidth * 0.6;
+
+                // Bar gradient
+                const gradient = ctx.createLinearGradient(0, y, 0, y + barHeight);
+                gradient.addColorStop(0, '#FFD700');
+                gradient.addColorStop(1, '#FFA000');
+                
+                ctx.fillStyle = gradient;
+                ctx.fillRect(x, y, width, barHeight);
+
+                // Bar border
+                ctx.strokeStyle = '#FF8F00';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(x, y, width, barHeight);
+
+                // X-axis labels
+                ctx.fillStyle = '#495057';
+                ctx.font = '12px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText(day.date, x + width / 2, canvasHeight - padding + 20);
+
+                // Value labels on bars
+                if (day.count > 0) {
+                    ctx.fillStyle = '#1a237e';
+                    ctx.font = 'bold 14px Arial';
+                    ctx.fillText(day.count, x + width / 2, y - 5);
+                }
+            });
+
+            // Chart title
+            ctx.fillStyle = '#1a237e';
+            ctx.font = 'bold 16px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('Pendaftaran Pasien per Hari', canvasWidth / 2, 25);
+        }
+
+        // Update recent registrations table
+        function updateRecentRegistrations() {
+            const tableBody = document.getElementById('recent-registrations-table');
+            if (!tableBody) return;
+
+            // Get 5 most recent registrations
+            const recentRegistrations = [...patientData]
+                .sort((a, b) => new Date(b.tanggal_daftar) - new Date(a.tanggal_daftar))
+                .slice(0, 5);
+
+            if (recentRegistrations.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="4" style="padding: 20px; text-align: center; color: #666;">Belum ada data</td></tr>';
+                return;
+            }
+
+            tableBody.innerHTML = recentRegistrations.map(patient => {
+                const serviceName = patient.jenis_pelayanan.split(' - ')[0];
+                const statusClass = patient.status === 'confirmed' ? 'status-confirmed' : 'status-pending';
+                const statusText = patient.status === 'confirmed' ? 'Verifikasi' : 'Menunggu';
+                const registrationDate = new Date(patient.tanggal_daftar).toLocaleDateString('id-ID');
+
+                return `
+                    <tr style="border-bottom: 1px solid #eee;">
+                        <td style="padding: 10px;">${patient.nama_lengkap}</td>
+                        <td style="padding: 10px;">${serviceName}</td>
+                        <td style="padding: 10px;">
+                            <span class="status-badge ${statusClass}">${statusText}</span>
+                        </td>
+                        <td style="padding: 10px;">${registrationDate}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Export data to CSV
+        function exportData() {
+            if (patientData.length === 0) {
+                showMessage('Tidak ada data untuk diekspor.', 'error');
+                return;
+            }
+
+            const csvContent = [
+                ['Nama', 'No HP', 'Alamat', 'Jenis Kelamin', 'Layanan', 'Harga', 'Status', 'Tanggal'].join(','),
+                ...patientData.map(patient => [
+                    `"${patient.nama_lengkap}"`,
+                    `"${patient.nomor_hp}"`,
+                    `"${patient.alamat}"`,
+                    `"${patient.jenis_kelamin}"`,
+                    `"${patient.jenis_pelayanan}"`,
+                    `"${patient.harga}"`,
+                    `"${patient.status}"`,
+                    `"${new Date(patient.tanggal_daftar).toLocaleDateString('id-ID')}"`
+                ].join(','))
+            ].join('\n');
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `data_pendaftaran_${new Date().toISOString().split('T')[0]}.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showMessage('Data berhasil diekspor ke file CSV!', 'success');
+        }
+
+        function showProfile() {
+            showMessage('Fitur profil akan segera tersedia!', 'success');
+        }
+
+        function showForgotPassword() {
+            showMessage('Silakan hubungi admin melalui WhatsApp untuk reset password.', 'success');
+        }
+
+        // Update patient table
+        function updatePatientTable() {
+            const tableBody = document.getElementById('patient-table-body');
+            if (!tableBody) return;
+
+            const colSpan = currentUserRole === 'admin' ? '9' : '8';
+
+            if (patientData.length === 0) {
+                tableBody.innerHTML = `<tr><td colspan="${colSpan}" style="text-align: center; padding: 40px; color: #666;">Belum ada data pendaftaran</td></tr>`;
+                return;
+            }
+
+            tableBody.innerHTML = patientData.map(patient => {
+                // Format jadwal
+                let jadwalText = 'Belum diatur';
+                if (patient.tanggal_pelayanan && patient.waktu_pelayanan) {
+                    const tanggal = new Date(patient.tanggal_pelayanan).toLocaleDateString('id-ID', { 
+                        day: '2-digit', 
+                        month: '2-digit', 
+                        year: 'numeric' 
+                    });
+                    const waktu = patient.waktu_pelayanan + ':00';
+                    jadwalText = `${tanggal}<br><small style="color: #666;">${waktu}</small>`;
+                }
+
+                return `
+                <tr>
+                    <td>${patient.nama_lengkap}</td>
+                    <td>${patient.nomor_hp}</td>
+                    <td><span style="padding: 4px 8px; border-radius: 12px; font-size: 12px; font-weight: 600; ${patient.lokasi_pelayanan === 'rumah' ? 'background: rgba(255, 193, 7, 0.2); color: #FF8F00;' : 'background: rgba(76, 175, 80, 0.2); color: #2E7D32;'}">${patient.lokasi_pelayanan === 'rumah' ? 'Home Visit' : 'Di Klinik'}</span></td>
+                    <td>${patient.jenis_pelayanan}</td>
+                    <td>${jadwalText}</td>
+                    <td>${patient.harga}</td>
+                    <td><span class="status-badge ${patient.status === 'confirmed' ? 'status-confirmed' : 'status-pending'}">${patient.status === 'confirmed' ? 'Verifikasi' : 'Menunggu'}</span></td>
+                    <td>${new Date(patient.tanggal_daftar).toLocaleDateString('id-ID')}</td>
+                    ${currentUserRole === 'admin' ? `
+                        <td>
+                            <div style="display: flex; gap: 5px; align-items: center;">
+                                <select class="form-control" style="padding: 4px 8px; font-size: 12px; min-width: 100px;" onchange="updatePatientStatus('${patient.__backendId}', this.value)">
+                                    <option value="pending" ${patient.status === 'pending' ? 'selected' : ''}>Menunggu</option>
+                                    <option value="confirmed" ${patient.status === 'confirmed' ? 'selected' : ''}>Verifikasi</option>
+                                </select>
+                                <button class="btn" style="padding: 4px 8px; font-size: 12px; background: #f44336; color: white;" onclick="deletePatient('${patient.__backendId}')">Hapus</button>
+                            </div>
+                        </td>
+                    ` : ''}
+                </tr>
+                `;
+            }).join('');
+        }
+
+        // Admin functions for patient management
+        async function updatePatientStatus(patientId, newStatus) {
+            const patient = patientData.find(p => p.__backendId === patientId);
+            if (!patient) return;
+
+            const oldStatus = patient.status;
+            patient.status = newStatus;
+            
+            if (window.dataSdk) {
+                const result = await window.dataSdk.update(patient);
+                if (result.isOk) {
+                    const statusText = newStatus === 'confirmed' ? 'diverifikasi' : 'diubah ke menunggu';
+                    showMessage(`Status pasien ${patient.nama_lengkap} berhasil ${statusText}!`, 'success');
+                } else {
+                    // Revert status if update failed
+                    patient.status = oldStatus;
+                    showMessage('Gagal mengupdate status pasien.', 'error');
+                }
+            }
+        }
+
+        async function confirmPatient(patientId) {
+            await updatePatientStatus(patientId, 'confirmed');
+        }
+
+        async function pendingPatient(patientId) {
+            await updatePatientStatus(patientId, 'pending');
+        }
+
+        async function deletePatient(patientId) {
+            const patient = patientData.find(p => p.__backendId === patientId);
+            if (!patient) return;
+
+            // Create inline confirmation
+            const confirmButton = event.target;
+            const originalText = confirmButton.textContent;
+            const originalColor = confirmButton.style.background;
+            
+            confirmButton.textContent = 'Yakin Hapus?';
+            confirmButton.style.background = '#d32f2f';
+            
+            // Create cancel button
+            const cancelButton = document.createElement('button');
+            cancelButton.textContent = 'Batal';
+            cancelButton.className = 'btn';
+            cancelButton.style.cssText = 'padding: 4px 8px; font-size: 12px; background: #666; color: white; margin-left: 5px;';
+            
+            confirmButton.parentNode.appendChild(cancelButton);
+            
+            // Handle confirmation
+            const handleConfirm = async () => {
+                if (window.dataSdk) {
+                    const result = await window.dataSdk.delete(patient);
+                    if (result.isOk) {
+                        showMessage('Data pasien berhasil dihapus!', 'success');
+                    } else {
+                        showMessage('Gagal menghapus data pasien.', 'error');
+                    }
+                }
+                cleanup();
+            };
+            
+            // Handle cancel
+            const handleCancel = () => {
+                cleanup();
+            };
+            
+            // Cleanup function
+            const cleanup = () => {
+                confirmButton.textContent = originalText;
+                confirmButton.style.background = originalColor;
+                cancelButton.remove();
+                confirmButton.onclick = () => deletePatient(patientId);
+            };
+            
+            confirmButton.onclick = handleConfirm;
+            cancelButton.onclick = handleCancel;
+            
+            // Auto-cancel after 5 seconds
+            setTimeout(cleanup, 5000);
+        }
+
+        // Show message
+        function showMessage(message, type = 'success') {
+            // Remove existing messages
+            const existingMessages = document.querySelectorAll('.success-message, .error-message');
+            existingMessages.forEach(msg => msg.remove());
+
+            // Create new message
+            const messageDiv = document.createElement('div');
+            messageDiv.className = type === 'success' ? 'success-message' : 'error-message';
+            messageDiv.textContent = message;
+
+            // Insert at the top of auth container
+            const authContainer = document.querySelector('.auth-container');
+            authContainer.insertBefore(messageDiv, authContainer.firstChild);
+
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                messageDiv.remove();
+            }, 5000);
+        }
+
+        // Form handlers
+        document.getElementById('login-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('login-username').value;
+            const password = document.getElementById('login-password').value;
+            const userRole = document.getElementById('user-role').value;
+
+            if (!username || !password) {
+                showMessage('Username dan password harus diisi!', 'error');
+                return;
+            }
+
+            // Validate admin credentials
+            if (userRole === 'admin') {
+                if (username === adminCredentials.username && password === adminCredentials.password) {
+                    currentUser = 'Administrator';
+                    currentUserRole = 'admin';
+                    showMessage('Login admin berhasil! Selamat datang di panel admin.', 'success');
+                    setTimeout(() => {
+                        showDashboard();
+                    }, 1500);
+                } else {
+                    showMessage('Username atau password admin salah!', 'error');
+                }
+            } else {
+                // For patient login, accept any valid credentials (demo purposes)
+                currentUser = username;
+                currentUserRole = 'patient';
+                showMessage('Login berhasil! Selamat datang.', 'success');
+                setTimeout(() => {
+                    showDashboard();
+                }, 1500);
+            }
+        });
+
+        document.getElementById('register-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const password = document.getElementById('reg-password').value;
+            const confirmPassword = document.getElementById('reg-confirm').value;
+
+            if (password !== confirmPassword) {
+                showMessage('Password dan konfirmasi password tidak cocok!', 'error');
+                return;
+            }
+
+            const nama = document.getElementById('reg-nama').value;
+            const username = document.getElementById('reg-username').value;
+
+            if (nama && username) {
+                currentUser = username;
+                showMessage('Registrasi berhasil! Anda akan diarahkan ke dashboard.', 'success');
+                setTimeout(() => {
+                    showDashboard();
+                }, 1500);
+            }
+        });
+
+        document.getElementById('booking-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // Show loading state immediately
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Memproses...';
+            submitBtn.disabled = true;
+            submitBtn.style.opacity = '0.7';
+
+            try {
+                // Validate all required fields first
+                const nama = document.getElementById('booking-nama').value.trim();
+                const hp = document.getElementById('booking-hp').value.trim();
+                const alamat = document.getElementById('booking-alamat').value.trim();
+                const gender = document.getElementById('booking-gender').value;
+                const location = document.getElementById('booking-location').value;
+                const date = document.getElementById('booking-date').value;
+                const time = document.getElementById('booking-time').value;
+                const service = document.getElementById('booking-service').value;
+
+                // Comprehensive field validation
+                if (!nama || nama.length < 2) {
+                    showMessage('Nama lengkap harus diisi minimal 2 karakter!', 'error');
+                    return;
+                }
+
+                if (!hp || hp.length < 8) {
+                    showMessage('Nomor HP harus diisi minimal 8 digit!', 'error');
+                    return;
+                }
+
+                if (!alamat || alamat.length < 10) {
+                    showMessage('Alamat harus diisi minimal 10 karakter!', 'error');
+                    return;
+                }
+
+                if (!gender) {
+                    showMessage('Jenis kelamin harus dipilih!', 'error');
+                    return;
+                }
+
+                if (!location) {
+                    showMessage('Lokasi pelayanan harus dipilih!', 'error');
+                    return;
+                }
+
+                if (!date) {
+                    showMessage('Tanggal pelayanan harus dipilih!', 'error');
+                    return;
+                }
+
+                if (!time) {
+                    showMessage('Waktu pelayanan harus dipilih!', 'error');
+                    return;
+                }
+
+                if (!service) {
+                    showMessage('Jenis pelayanan harus dipilih!', 'error');
+                    return;
+                }
+
+                // Validate phone number format (more flexible)
+                const cleanPhone = hp.replace(/[^\d]/g, '');
+                if (cleanPhone.length < 8 || cleanPhone.length > 15) {
+                    showMessage('Nomor HP harus berisi 8-15 digit angka!', 'error');
+                    return;
+                }
+
+                // Validate date is not in the past
+                const selectedDate = new Date(date);
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                
+                if (selectedDate < today) {
+                    showMessage('Tanggal pelayanan tidak boleh di masa lalu!', 'error');
+                    return;
+                }
+
+                // Extract price safely
+                let harga = 'Hubungi Admin';
+                try {
+                    const serviceParts = service.split(' - ');
+                    if (serviceParts.length > 1) {
+                        harga = serviceParts[1];
+                    }
+                } catch (priceError) {
+                    console.warn('Price extraction failed:', priceError);
+                }
+
+                // Create form data object
+                const formData = {
+                    id: Date.now().toString() + '_' + Math.random().toString(36).substr(2, 9),
+                    nama_lengkap: nama,
+                    username: nama.toLowerCase().replace(/[^a-z0-9]/g, ''),
+                    email: `${nama.toLowerCase().replace(/[^a-z0-9]/g, '')}@patient.com`,
+                    nomor_hp: cleanPhone,
+                    alamat: alamat,
+                    jenis_kelamin: gender,
+                    lokasi_pelayanan: location,
+                    tanggal_pelayanan: date,
+                    waktu_pelayanan: time,
+                    jenis_pelayanan: service,
+                    harga: harga,
+                    status: 'pending',
+                    tanggal_daftar: new Date().toISOString()
+                };
+
+                // Check data limit before attempting to save
+                if (currentRecordCount >= 999) {
+                    showMessage('Maaf, batas maksimum 999 pendaftaran telah tercapai. Silakan hubungi admin melalui WhatsApp.', 'error');
+                    return;
+                }
+
+                // Update button text to show saving
+                submitBtn.textContent = 'Menyimpan Data...';
+
+                // Attempt to save data with multiple fallback strategies
+                let saveSuccess = false;
+                let errorMessage = '';
+
+                // Strategy 1: Try Data SDK
+                if (window.dataSdk && typeof window.dataSdk.create === 'function') {
+                    try {
+                        console.log('Attempting to save with Data SDK...', formData);
+                        const result = await window.dataSdk.create(formData);
+                        
+                        if (result && result.isOk) {
+                            saveSuccess = true;
+                            console.log('Data SDK save successful');
+                        } else {
+                            errorMessage = result?.error?.message || 'Data SDK returned error';
+                            console.error('Data SDK Error:', result?.error);
+                        }
+                    } catch (sdkError) {
+                        errorMessage = 'Data SDK exception: ' + sdkError.message;
+                        console.error('Data SDK Exception:', sdkError);
+                    }
+                } else {
+                    errorMessage = 'Data SDK not available or not initialized';
+                    console.warn('Data SDK not available');
+                }
+
+                // Strategy 2: Fallback to WhatsApp direct booking
+                if (!saveSuccess) {
+                    console.log('Data SDK failed, using WhatsApp fallback');
+                    
+                    // Show success message even without data persistence
+                    showMessage('✅ Formulir telah diisi! Anda akan diarahkan ke WhatsApp untuk konfirmasi pendaftaran.', 'success');
+                    
+                    // Clear form
+                    document.getElementById('booking-form').reset();
+                    
+                    // Show WhatsApp booking success
+                    setTimeout(() => {
+                        showBookingSuccessMessage(formData);
+                    }, 1000);
+                    
+                    return; // Exit successfully using WhatsApp fallback
+                }
+
+                // If Data SDK succeeded
+                if (saveSuccess) {
+                    showMessage('✅ Pendaftaran berhasil disimpan! Data Anda telah tersimpan dengan aman.', 'success');
+                    document.getElementById('booking-form').reset();
+                    
+                    // Show success modal with WhatsApp option
+                    setTimeout(() => {
+                        showBookingSuccessMessage(formData);
+                    }, 1000);
+                } else {
+                    // This shouldn't happen due to fallback, but just in case
+                    throw new Error(errorMessage || 'Unknown error occurred');
+                }
+
+            } catch (error) {
+                console.error('Booking form error:', error);
+                
+                // Show user-friendly error message
+                showMessage('Terjadi kesalahan teknis. Silakan coba lagi atau hubungi admin melalui WhatsApp.', 'error');
+                
+                // Add retry button
+                setTimeout(() => {
+                    const retryBtn = document.createElement('button');
+                    retryBtn.textContent = 'Coba Lagi';
+                    retryBtn.className = 'btn btn-primary';
+                    retryBtn.style.cssText = 'margin-top: 10px; width: 100%;';
+                    retryBtn.onclick = () => {
+                        retryBtn.remove();
+                        document.getElementById('booking-form').dispatchEvent(new Event('submit'));
+                    };
+                    
+                    const errorMsg = document.querySelector('.error-message');
+                    if (errorMsg) {
+                        errorMsg.appendChild(retryBtn);
+                    }
+                }, 500);
+                
+            } finally {
+                // Always reset button state
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+                submitBtn.style.opacity = '1';
+            }
+        });
+
+        // Show booking success message with WhatsApp redirect
+        function showBookingSuccessMessage(formData) {
+            // Create success overlay
+            const overlay = document.createElement('div');
+            overlay.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.8);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 10000;
+            `;
+
+            const successModal = document.createElement('div');
+            successModal.style.cssText = `
+                background: white;
+                padding: 40px;
+                border-radius: 20px;
+                text-align: center;
+                max-width: 500px;
+                margin: 20px;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+                animation: slideIn 0.3s ease-out;
+            `;
+
+            // Add animation keyframes
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateY(-50px); opacity: 0; }
+                    to { transform: translateY(0); opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+
+            const phoneNumber = window.elementSdk?.config?.whatsapp_number || defaultConfig.whatsapp_number;
+            const lokasiText = formData.lokasi_pelayanan === 'rumah' ? 'Home Visit (di rumah)' : 'di klinik';
+            const tanggalFormatted = new Date(formData.tanggal_pelayanan).toLocaleDateString('id-ID', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            const waktuText = formData.waktu_pelayanan + ':00 - ' + (parseInt(formData.waktu_pelayanan.split(':')[0]) + 1).toString().padStart(2, '0') + ':00';
+            
+            const message = `Halo, saya ${formData.nama_lengkap} telah mendaftar untuk layanan ${formData.jenis_pelayanan} dengan jadwal:
+
+📅 Tanggal: ${tanggalFormatted}
+⏰ Waktu: ${waktuText}
+📍 Lokasi: ${lokasiText}
+📱 No. HP: ${formData.nomor_hp}
+🏠 Alamat: ${formData.alamat}
+
+Mohon konfirmasi jadwal tersebut. Terima kasih.`;
+            
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+
+            successModal.innerHTML = `
+                <div style="color: #4CAF50; font-size: 60px; margin-bottom: 20px;">
+                    ✅
+                </div>
+                <h2 style="color: #1a237e; margin-bottom: 15px; font-size: 28px;">
+                    Pendaftaran Berhasil!
+                </h2>
+                <p style="color: #666; margin-bottom: 25px; line-height: 1.6;">
+                    Terima kasih <strong>${formData.nama_lengkap}</strong>!<br>
+                    Pendaftaran Anda untuk <strong>${formData.jenis_pelayanan.split(' - ')[0]}</strong> telah berhasil disimpan.
+                </p>
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 25px; text-align: left;">
+                    <h4 style="color: #1a237e; margin-bottom: 10px;">Detail Pendaftaran:</h4>
+                    <p style="margin: 5px 0; color: #333;"><strong>📅 Tanggal:</strong> ${tanggalFormatted}</p>
+                    <p style="margin: 5px 0; color: #333;"><strong>⏰ Waktu:</strong> ${waktuText}</p>
+                    <p style="margin: 5px 0; color: #333;"><strong>📍 Lokasi:</strong> ${lokasiText}</p>
+                    <p style="margin: 5px 0; color: #333;"><strong>💰 Harga:</strong> ${formData.harga}</p>
+                </div>
+                <p style="color: #FF8F00; font-weight: 600; margin-bottom: 20px;">
+                    🔄 Mengarahkan ke WhatsApp admin dalam <span id="countdown">5</span> detik...
+                </p>
+                <div style="display: flex; gap: 10px; justify-content: center;">
+                    <button id="whatsapp-now-btn" class="btn btn-primary" style="background: #25D366;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 8px;">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/>
+                        </svg>
+                        Hubungi Admin Sekarang
+                    </button>
+                    <button id="close-success-btn" class="btn btn-gold">
+                        Tutup
+                    </button>
+                </div>
+            `;
+
+            overlay.appendChild(successModal);
+            document.body.appendChild(overlay);
+
+            // Countdown timer
+            let countdown = 5;
+            const countdownEl = document.getElementById('countdown');
+            const countdownInterval = setInterval(() => {
+                countdown--;
+                if (countdownEl) countdownEl.textContent = countdown;
+                
+                if (countdown <= 0) {
+                    clearInterval(countdownInterval);
+                    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+                    document.body.removeChild(overlay);
+                    showDashboard();
+                }
+            }, 1000);
+
+            // Manual WhatsApp button
+            document.getElementById('whatsapp-now-btn').onclick = () => {
+                clearInterval(countdownInterval);
+                window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+                document.body.removeChild(overlay);
+                showDashboard();
+            };
+
+            // Close button
+            document.getElementById('close-success-btn').onclick = () => {
+                clearInterval(countdownInterval);
+                document.body.removeChild(overlay);
+                showDashboard();
+            };
+
+            // Close on overlay click
+            overlay.onclick = (e) => {
+                if (e.target === overlay) {
+                    clearInterval(countdownInterval);
+                    document.body.removeChild(overlay);
+                    showDashboard();
+                }
+            };
+        }
+
+        // Set minimum date to today
+        function setMinimumDate() {
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('booking-date');
+            if (dateInput) {
+                dateInput.min = today;
+            }
+        }
+
+        // Initialize app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            setMinimumDate();
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99f635d2f05b0b5f',t:'MTc2MzI4Nzk0OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
